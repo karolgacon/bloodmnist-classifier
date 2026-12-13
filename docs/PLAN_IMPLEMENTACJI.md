@@ -26,7 +26,7 @@ Skrót ról: [ROLES.md](ROLES.md). Kontrakt danych: [data_contract.md](data_cont
 - [x] Oficjalny split + cytowania
 - [ ] Baseline + sklearn + CNN + benchmark ResNet-18
 - [ ] Metryki macro + CM + słabe klasy nazwane
-- [ ] Tuning opisany (CV, metryka)
+- [x] Tuning opisany (CV, metryka)
 - [ ] Grad-CAM + SHAP/importance
 - [ ] Analiza błędów z grafiką
 - [x] Streamlit + instrukcja w README

@@ -1,0 +1,150 @@
+{
+  "search": "grid",
+  "selection_metric": "f1_macro",
+  "max_trials": 30,
+  "space": {
+    "lr": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "weight_decay": [
+      1e-05,
+      0.0001,
+      0.001
+    ]
+  },
+  "trials": [
+    {
+      "lr": 0.0001,
+      "weight_decay": 1e-05,
+      "split": "val",
+      "f1_macro": 0.9470630461892771,
+      "val_loss": 0.1340878225305927,
+      "best_epoch": 10,
+      "augment": true,
+      "metrics_path": "reports/results/val/cnn_trials/lr_1p0em04_wd_1p0em05.json",
+      "weights_path": "models/cnn_trials/lr_1p0em04_wd_1p0em05.pt",
+      "log_path": "reports/results/val/cnn_trials/lr_1p0em04_wd_1p0em05.csv",
+      "seed": 42
+    },
+    {
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "split": "val",
+      "f1_macro": 0.9583872668928604,
+      "val_loss": 0.1028381538377187,
+      "best_epoch": 48,
+      "augment": true,
+      "metrics_path": "reports/results/val/cnn_trials/lr_1p0em04_wd_1p0em04.json",
+      "weights_path": "models/cnn_trials/lr_1p0em04_wd_1p0em04.pt",
+      "log_path": "reports/results/val/cnn_trials/lr_1p0em04_wd_1p0em04.csv",
+      "seed": 42
+    },
+    {
+      "lr": 0.0001,
+      "weight_decay": 0.001,
+      "split": "val",
+      "f1_macro": 0.9446855733899379,
+      "val_loss": 0.13438879225020098,
+      "best_epoch": 15,
+      "augment": true,
+      "metrics_path": "reports/results/val/cnn_trials/lr_1p0em04_wd_1p0em03.json",
+      "weights_path": "models/cnn_trials/lr_1p0em04_wd_1p0em03.pt",
+      "log_path": "reports/results/val/cnn_trials/lr_1p0em04_wd_1p0em03.csv",
+      "seed": 42
+    },
+    {
+      "lr": 0.001,
+      "weight_decay": 1e-05,
+      "split": "val",
+      "f1_macro": 0.962036863456124,
+      "val_loss": 0.09330181554656163,
+      "best_epoch": 32,
+      "augment": true,
+      "metrics_path": "reports/results/val/cnn_trials/lr_1p0em03_wd_1p0em05.json",
+      "weights_path": "models/cnn_trials/lr_1p0em03_wd_1p0em05.pt",
+      "log_path": "reports/results/val/cnn_trials/lr_1p0em03_wd_1p0em05.csv",
+      "seed": 42
+    },
+    {
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "split": "val",
+      "f1_macro": 0.9543813781942687,
+      "val_loss": 0.1265005241278733,
+      "best_epoch": 15,
+      "augment": true,
+      "metrics_path": "reports/results/val/cnn_trials/lr_1p0em03_wd_1p0em04.json",
+      "weights_path": "models/cnn_trials/lr_1p0em03_wd_1p0em04.pt",
+      "log_path": "reports/results/val/cnn_trials/lr_1p0em03_wd_1p0em04.csv",
+      "seed": 42
+    },
+    {
+      "lr": 0.001,
+      "weight_decay": 0.001,
+      "split": "val",
+      "f1_macro": 0.9481915451570908,
+      "val_loss": 0.16172843718918684,
+      "best_epoch": 15,
+      "augment": true,
+      "metrics_path": "reports/results/val/cnn_trials/lr_1p0em03_wd_1p0em03.json",
+      "weights_path": "models/cnn_trials/lr_1p0em03_wd_1p0em03.pt",
+      "log_path": "reports/results/val/cnn_trials/lr_1p0em03_wd_1p0em03.csv",
+      "seed": 42
+    },
+    {
+      "lr": 0.01,
+      "weight_decay": 1e-05,
+      "split": "val",
+      "f1_macro": 0.9427342265231782,
+      "val_loss": 0.14175188875644007,
+      "best_epoch": 26,
+      "augment": true,
+      "metrics_path": "reports/results/val/cnn_trials/lr_1p0em02_wd_1p0em05.json",
+      "weights_path": "models/cnn_trials/lr_1p0em02_wd_1p0em05.pt",
+      "log_path": "reports/results/val/cnn_trials/lr_1p0em02_wd_1p0em05.csv",
+      "seed": 42
+    },
+    {
+      "lr": 0.01,
+      "weight_decay": 0.0001,
+      "split": "val",
+      "f1_macro": 0.9274520201194167,
+      "val_loss": 0.16555050663023352,
+      "best_epoch": 45,
+      "augment": true,
+      "metrics_path": "reports/results/val/cnn_trials/lr_1p0em02_wd_1p0em04.json",
+      "weights_path": "models/cnn_trials/lr_1p0em02_wd_1p0em04.pt",
+      "log_path": "reports/results/val/cnn_trials/lr_1p0em02_wd_1p0em04.csv",
+      "seed": 42
+    },
+    {
+      "lr": 0.01,
+      "weight_decay": 0.001,
+      "split": "val",
+      "f1_macro": 0.8461004155126455,
+      "val_loss": 0.34645243309368595,
+      "best_epoch": 25,
+      "augment": true,
+      "metrics_path": "reports/results/val/cnn_trials/lr_1p0em02_wd_1p0em03.json",
+      "weights_path": "models/cnn_trials/lr_1p0em02_wd_1p0em03.pt",
+      "log_path": "reports/results/val/cnn_trials/lr_1p0em02_wd_1p0em03.csv",
+      "seed": 42
+    }
+  ],
+  "best": {
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "split": "val",
+    "f1_macro": 0.962036863456124,
+    "val_loss": 0.09330181554656163,
+    "best_epoch": 32,
+    "augment": true,
+    "metrics_path": "reports/results/val/cnn_resnet18.json",
+    "weights_path": "models/cnn_aug.pt",
+    "log_path": "reports/results/val/cnn_train_log.csv",
+    "seed": 42
+  },
+  "checkpoint_sentence": "Jako models/best_cnn.pt zapisano wariant z augmentacją, ponieważ na walidacji miał wyższe macro F1 (0.962 wobec 0.942)."
+}
