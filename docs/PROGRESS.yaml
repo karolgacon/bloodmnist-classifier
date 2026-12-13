@@ -1,6 +1,6 @@
 # Źródło prawdy postępu projektu — aktualizuj przy każdej sesji / agencie.
 # Instrukcje: docs/AGENTS.md
-# Ostatnia aktualizacja: 2026-10-24 (O2 — modele klasyczne, wyniki val)
+# Ostatnia aktualizacja: 2026-12-13 (O4 — XAI, integracja i przygotowanie D20)
 
 schema_version: 1
 
@@ -35,7 +35,8 @@ milestones:
   D10:
     label: metrics_schema używany przez O2 i O3
     due: dzień 10
-    status: todo
+    status: in_progress
+    notes: Rekordy walidacyjne O2 dostępne. Do potwierdzenia rekord O3.
   D17:
     label: Zamrożone hiperparametry
     due: dzień 17
@@ -43,7 +44,8 @@ milestones:
   D20:
     label: Test day (tylko inference)
     due: dzień 20
-    status: todo
+    status: blocked
+    notes: Procedura gotowa w docs/D20_TEST_DAY.md. Sesja czeka na D17 i komplet zamrożonych wag O2/O3.
 
 tasks:
   # --- Faza 1: sesja wspólna (repo) ---
@@ -285,21 +287,25 @@ tasks:
     phase: 2
     owner: O4
     title: gradcam.py
-    status: todo
+    status: blocked
+    notes: Implementacja i testy gotowe. Weryfikacja i analiza map modelu projektu czekają na O3-01/O3-05.
     artifacts:
       - src/explain/gradcam.py
   - id: O4-02
     phase: 2
     owner: O4
     title: shap_sklearn.py
-    status: todo
+    status: done
+    notes: Kernel SHAP dla SVM RBF na PCA; 8 obrazów tła z train, 16 objaśnianych obrazów val.
     artifacts:
       - src/explain/shap_sklearn.py
+      - reports/figures/errors/val/shap/
   - id: O4-03
     phase: 2
     owner: O4
     title: error_analysis.py + galeria błędów
-    status: todo
+    status: blocked
+    notes: Macierz, pary i galerie SVM na walidacji gotowe. Analiza końcowa oraz galerie Grad-CAM czekają na O3-05 i predykcje D20.
     artifacts:
       - scripts/error_analysis.py
       - reports/figures/errors/
@@ -307,24 +313,41 @@ tasks:
     phase: 2
     owner: O4
     title: Streamlit — 4 zakładki produkcyjne
-    status: todo
+    status: done
+    notes: Wdrożono cztery zakładki i sprawdzono aplikację z modelem klasycznym. Weryfikacja z wagami CNN zależy od O4-01.
     artifacts:
       - src/app/streamlit_app.py
   - id: O4-05
     phase: 2
     owner: O4
     title: leaderboard.csv (make_results_table.py)
-    status: todo
+    status: blocked
+    notes: Ranking i wykres czterech modeli klasycznych na walidacji gotowe. Tabela końcowa czeka na wspólny test D20.
+    artifacts:
+      - scripts/make_results_table.py
+      - reports/results/leaderboard.csv
+      - reports/figures/leaderboard_f1_macro_val.png
   - id: O4-06
     phase: 2
     owner: O4
     title: Organizacja test day (D20)
-    status: todo
+    status: blocked
+    notes: Przygotowano procedurę i skrypty zapisujące predykcje. Termin i wykonanie zależą od zamrożenia modeli przez zespół.
+    artifacts:
+      - docs/D20_TEST_DAY.md
+      - scripts/evaluate_cnn_test.py
   - id: O4-07
     phase: 2
     owner: O4
     title: Raport końcowy .docx/.pdf + sekcje 4–6
-    status: todo
+    status: blocked
+    notes: Wersja robocza DOCX/PDF gotowa. Finalizacja zależy od tekstu i ablacji O3, D20 oraz dostępności szablonu wskazanego w planie.
+    artifacts:
+      - reports/text/01_wstep.md
+      - reports/text/04_06_interpretacja_i_integracja.md
+      - reports/raport_roboczy.docx
+      - reports/raport_roboczy.pdf
+      - docs/O4_STATUS.md
 
   # --- Wspólne / checklist oceny ---
   - id: X-01
@@ -335,12 +358,12 @@ tasks:
     notes: Odznacz w docs/PLAN_IMPLEMENTACJI.md gdy spełnione
 
 grade_checklist:
-  official_split_and_citations: false
+  official_split_and_citations: true
   baseline_sklearn_cnn_benchmark: false
   macro_metrics_and_per_class: false
   tuning_documented: false
   gradcam_and_shap: false
   error_analysis_figures: false
-  streamlit_and_readme: false
+  streamlit_and_readme: true
   reproducibility: false
-  ethics_and_limitations: false
+  ethics_and_limitations: true

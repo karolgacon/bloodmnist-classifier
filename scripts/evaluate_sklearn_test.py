@@ -6,6 +6,7 @@ has produced models/sklearn_*.joblib. Never use these results for tuning.
 
 Usage: python scripts/evaluate_sklearn_test.py
 """
+import argparse
 import sys
 from pathlib import Path
 
@@ -17,7 +18,13 @@ from src.models.evaluate_sklearn import evaluate_sklearn_on_test
 
 
 def main() -> None:
-    evaluate_sklearn_on_test()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--save-predictions", action="store_true", help="Zapisz etykiety dla analizy O4.")
+    args = parser.parse_args()
+    try:
+        evaluate_sklearn_on_test(save_predictions=args.save_predictions)
+    except FileExistsError as error:
+        parser.error(str(error))
 
 
 if __name__ == "__main__":

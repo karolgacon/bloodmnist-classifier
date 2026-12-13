@@ -19,11 +19,21 @@ reports/figures/**/*.png
 !reports/figures/eda_*.png
 !reports/figures/sklearn_*.png
 !reports/figures/confusion_matrix_sklearn.png
+!reports/figures/leaderboard_f1_macro_val.png
+!reports/figures/errors/val/sklearn_svm_rbf/*.png
+!reports/figures/errors/val/shap/shap_importance.png
+reports/figures/errors/**/*.csv
+!reports/figures/errors/val/sklearn_svm_rbf/*.csv
+!reports/figures/errors/val/shap/shap_importance.csv
+!reports/figures/errors/val/shap/shap_examples.csv
 reports/results/*.json
 reports/results/*.csv
+reports/results/test_predictions/
 !reports/results/metrics_schema.json
 !reports/results/dataset_stats.json
 !reports/results/sklearn_*.json
+!reports/results/cnn_*.json
+!reports/results/leaderboard.csv
 !reports/results/.gitkeep
 
 .medmnist/

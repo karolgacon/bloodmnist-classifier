@@ -21,9 +21,11 @@ def evaluate_sklearn_on_test(
     output_dir: Optional[Path] = None,
     models: Iterable[str] = (BASELINE_NAME, *MODEL_NAMES),
     download: bool = True,
+    save_predictions: bool = False,
 ) -> dict:
-    """Evaluate the saved, frozen models on test. Returns {model_name: test metrics record}."""
+    """Evaluate frozen models on test and optionally keep labels in official split order."""
     import joblib
+    import numpy as np
 
     from src.data.load import load_numpy_split
     from src.evaluation.metrics import save_metrics_json
@@ -32,15 +34,24 @@ def evaluate_sklearn_on_test(
     results_dir = output_dir / "results" if output_dir else RESULTS_DIR
     figures_dir = output_dir / "figures" if output_dir else FIGURES_DIR
     models_dir = output_dir / "models" if output_dir else MODELS_DIR
+    predictions_dir = results_dir / "test_predictions"
     tuning = json.loads((results_dir / TUNING_PATH.name).read_text(encoding="utf-8"))
+    models = tuple(models)
+    if save_predictions:
+        for name in models:
+            if (results_dir / f"sklearn_{name}.json").exists() or (predictions_dir / f"sklearn_{name}.npy").exists():
+                raise FileExistsError(f"Artefakt D20 dla {name} już istnieje.")
+    pipelines = {name: joblib.load(models_dir / f"sklearn_{name}.joblib") for name in models}
 
     X_test, y_test = load_numpy_split("test", download=download)
     records = {}
-    for name in models:
-        pipeline = joblib.load(models_dir / f"sklearn_{name}.joblib")
+    for name, pipeline in pipelines.items():
         extra = {k: tuning[name][k] for k in ("cv_f1_macro_mean", "cv_f1_macro_std")} if name in tuning else {}
         record, y_pred = evaluate_pipeline(name, pipeline, X_test, y_test, "test", extra)
         records[name] = record
+        if save_predictions:
+            predictions_dir.mkdir(parents=True, exist_ok=True)
+            np.save(predictions_dir / f"sklearn_{name}.npy", y_pred, allow_pickle=False)
         save_metrics_json(record, str(results_dir / f"sklearn_{name}.json"))
         m = record["metrics"]
         print(f"{name:22s} test F1 {m['f1_macro']:.4f}  acc {m['accuracy']:.4f}  AUC {m['auc_macro_ovr']:.4f}")

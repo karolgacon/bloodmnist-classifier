@@ -23,15 +23,15 @@ Skrót ról: [ROLES.md](ROLES.md). Kontrakt danych: [data_contract.md](data_cont
 
 ### Checklist pod ocenę (synchronizuj z PROGRESS.yaml → `grade_checklist`)
 
-- [ ] Oficjalny split + cytowania
+- [x] Oficjalny split + cytowania
 - [ ] Baseline + sklearn + CNN + benchmark ResNet-18
 - [ ] Metryki macro + CM + słabe klasy nazwane
 - [ ] Tuning opisany (CV, metryka)
 - [ ] Grad-CAM + SHAP/importance
 - [ ] Analiza błędów z grafiką
-- [ ] Streamlit + instrukcja w README
+- [x] Streamlit + instrukcja w README
 - [ ] Reprodukowalność (seed, requirements)
-- [ ] Etyka i ograniczenia
+- [x] Etyka i ograniczenia
 
 ---
 
