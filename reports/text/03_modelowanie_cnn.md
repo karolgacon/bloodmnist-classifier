@@ -1,6 +1,6 @@
 # 3. Modelowanie i ewaluacja — CNN (O3)
 
-> **Status szkicu:** wyniki dotyczą zbioru **walidacyjnego**. Porównanie z benchmarkiem MedMNIST i liczby na zbiorze testowym uzupełnia O3-06 po test day (D20). Ten tekst nie podaje metryk testu.
+> **Status szkicu:** sekcje 3.6–3.10 opisują walidację. Sekcja 3.11 podaje jednorazową ewaluację testową zamrożonego CNN.
 
 ## 3.6. Architektura
 
@@ -52,6 +52,15 @@ Metryki wybranego ResNet-18 (1 712 obrazów val): accuracy 0,966, balanced accur
 
 Najsłabsze klasy to niedojrzałe granulocyty i bazofil. Najpewniejsze są płytka krwi i eozynofil. Na tej samej walidacji najlepszy model klasyczny (SVM RBF) miał macro F1 0,858, więc CNN jest wyżej o około 10 pp. To porównanie walidacyjne, nie wynik testu.
 
-## 3.11. Benchmark
+## 3.11. Benchmark i zbiór testowy
 
-Opublikowany punkt odniesienia MedMNIST v2 dla ResNet-18 przy 28×28 to accuracy ≈ 0,958 i macro-AUC ≈ 0,998. Zestawienie tych liczb z metrykami projektowego CNN na zbiorze testowym powstanie po D20 (O3-06).
+Zamrożony checkpoint oceniono raz na oficjalnym teście (3 421 obrazów). Hiperparametry w `reports/results/cnn_resnet18.json` są tym samym obiektem co `reports/results/cnn_frozen_config.json`: Adam, lr 0,001, weight decay 10⁻⁵, augmentacja, seed 42, najlepsza epoka 32. Predykcje: `reports/results/test_predictions/cnn_resnet18.npy`.
+
+| | Accuracy | Balanced acc. | Macro F1 | Macro AUC |
+|---|---:|---:|---:|---:|
+| ResNet-18, test | 0,9585 | 0,950 | 0,954 | 0,9979 |
+| MedMNIST v2, ResNet-18 @28 | 0,958 | — | — | 0,998 |
+
+Accuracy jest o 0,0005 wyższa od opublikowanej, macro-AUC o 0,00005 niższa. Po zaokrągleniu do trzech miejsc obie liczby pokrywają się z benchmarkiem (0,958 i 0,998). Próg planu, accuracy testu co najmniej 0,93, jest spełniony. Rozjazd jest mniejszy niż typowa różnica między walidacją (accuracy 0,966, macro-AUC 0,999) a testem.
+
+Na teście najniższe F1 mają niedojrzałe granulocyty (0,907) i monocyt (0,912); bazofil ma 0,935. Najwyższe są płytka krwi (0,999) i eozynofil (0,994). Macierz pomyłek jest w rekordzie testowym.

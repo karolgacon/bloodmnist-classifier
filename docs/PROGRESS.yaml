@@ -45,7 +45,7 @@ milestones:
     label: Test day (tylko inference)
     due: dzień 20
     status: blocked
-    notes: Procedura gotowa w docs/D20_TEST_DAY.md. Sesja czeka na D17 i komplet zamrożonych wag O2/O3.
+    notes: Procedura w docs/D20_TEST_DAY.md. Rekord testowy CNN zapisany (O3-06). Sesja nadal czeka na ewaluację sklearn, leaderboard i galerie O4 oraz na D17.
 
 tasks:
   # --- Faza 1: sesja wspólna (repo) ---
@@ -290,8 +290,12 @@ tasks:
     phase: 2
     owner: O3
     title: Porównanie z benchmarkiem MedMNIST w raporcie
-    status: blocked
-    notes: Czeka na rekord testowy D20 (reports/results/cnn_resnet18.json, split test). O3 nie uruchamia evaluate_cnn_test.py.
+    status: done
+    notes: Jednorazowy test CNN. Accuracy 0,9585 (benchmark 0,958), macro-AUC 0,9979 (benchmark 0,998), macro F1 0,954. Hiperparametry bez zmian względem cnn_frozen_config.json.
+    artifacts:
+      - reports/results/cnn_resnet18.json
+      - reports/results/test_predictions/cnn_resnet18.npy
+      - reports/text/03_modelowanie_cnn.md
   - id: O3-07
     phase: 2
     owner: O3
