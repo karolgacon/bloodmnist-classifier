@@ -34,4 +34,4 @@ Plan wymienia własną sieć CNN jako opcję edukacyjną. W `PROGRESS.yaml` nie 
 
 ## Punkt startowy
 
-Zamrożony bieg: ResNet-18, Adam, lr 0,001, weight decay 10⁻⁵, batch 64, seed 42, augmentacja włączona, najlepsza epoka 32. Na walidacji accuracy 0,966, balanced accuracy 0,960, macro F1 0,962, macro AUC 0,999. Normalizacja to statystyki train z kontraktu O1, nie ImageNet. Wagi `models/*.pt` nie wchodzą do gita.
+Zamrożony bieg: ResNet-18, Adam, lr 0,001, weight decay 10⁻⁵, batch 64, seed 42, augmentacja włączona, najlepsza epoka 32. Na walidacji accuracy 0,966, balanced accuracy 0,960, macro F1 0,962, macro AUC 0,999. Normalizacja to statystyki train z kontraktu O1, nie ImageNet. Zamrożony `models/best_cnn.pt` wchodzi do gita, żeby dało się wczytać model bez treningu. Pozostałe `models/*.pt` zostają lokalne.
