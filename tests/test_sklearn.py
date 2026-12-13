@@ -155,10 +155,15 @@ def test_training_end_to_end_never_loads_test(tmp_path, monkeypatch):
     )
     assert "test" not in requested
 
-    records = evaluate_sklearn_on_test(output_dir=tmp_path)
+    records = evaluate_sklearn_on_test(output_dir=tmp_path, save_predictions=True)
     assert requested.count("test") == 1
     assert all(r["split"] == "test" for r in records.values())
     assert (tmp_path / "results" / f"sklearn_{best}.json").exists()
+    saved = np.load(tmp_path / "results" / "test_predictions" / f"sklearn_{best}.npy", allow_pickle=False)
+    np.testing.assert_array_equal(saved, best_pipe.predict_proba(_fake_images(48, seed=2)[0]).argmax(axis=1))
+    with pytest.raises(FileExistsError):
+        evaluate_sklearn_on_test(output_dir=tmp_path, save_predictions=True)
+    assert requested.count("test") == 1
     assert (tmp_path / "figures" / "confusion_matrix_sklearn.png").exists()
 
 

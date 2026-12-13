@@ -50,15 +50,22 @@ Szczegóły i statusy zadań: **`python scripts/progress_summary.py`** lub [docs
 - [ ] Faza 2: zadania O1-* … O4-* według PROGRESS.yaml
 - [ ] Test day (D20)
 
-## Uruchomienie (po implementacji)
+## Uruchomienie
 
 ```bash
 python scripts/run_eda.py
-python scripts/train_sklearn.py
-python scripts/evaluate_sklearn_test.py
-python scripts/train_cnn.py
-streamlit run src/app/streamlit_app.py
+python -m streamlit run src/app/streamlit_app.py
 ```
+
+Aplikacja wyświetla zapisane metryki, galerię walidacyjną BloodMNIST i przyjmuje własne obrazy. Do predykcji klasycznej potrzebuje `models/best_sklearn.joblib` z O2. Można go odtworzyć poleceniem `python scripts/train_sklearn.py`. Predykcja CNN i Grad-CAM korzystają z `models/best_cnn.pt` i architektury O3. Wyniki na walidacji można odtworzyć poleceniami:
+
+```bash
+python -m src.explain.shap_sklearn
+python scripts/error_analysis.py --split val --model sklearn
+python scripts/make_results_table.py --split val
+```
+
+Galeria testowa pojawia się po zapisaniu metryk finalnych CNN i wszystkich modeli klasycznych. Procedura końcowej ewaluacji jest w [checkliście D20](docs/D20_TEST_DAY.md), a stan integracji i zależności w [statusie O4](docs/O4_STATUS.md).
 
 ## Cytowania
 
