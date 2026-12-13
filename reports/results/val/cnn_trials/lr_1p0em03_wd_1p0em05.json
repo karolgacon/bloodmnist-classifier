@@ -1,0 +1,172 @@
+{
+  "model_name": "resnet18",
+  "split": "val",
+  "seed": 42,
+  "hyperparameters": {
+    "architecture": "resnet18_28",
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "batch_size": 64,
+    "max_epochs": 50,
+    "epochs_ran": 42,
+    "best_epoch": 32,
+    "best_val_loss": 0.09330181554656163,
+    "early_stopping_patience": 10,
+    "augment": true,
+    "weights_path": "models/cnn_trials/lr_1p0em03_wd_1p0em05.pt",
+    "log_path": "reports/results/val/cnn_trials/lr_1p0em03_wd_1p0em05.csv",
+    "metrics_path": "reports/results/val/cnn_trials/lr_1p0em03_wd_1p0em05.json"
+  },
+  "metrics": {
+    "accuracy": 0.9661214953271028,
+    "balanced_accuracy": 0.9597896113430793,
+    "f1_macro": 0.962036863456124,
+    "auc_macro_ovr": 0.9988563684348404
+  },
+  "classification_report": {
+    "basophil": {
+      "precision": 0.9487179487179487,
+      "recall": 0.9098360655737705,
+      "f1-score": 0.9288702928870293,
+      "support": 122.0
+    },
+    "eosinophil": {
+      "precision": 0.9936102236421726,
+      "recall": 0.9967948717948718,
+      "f1-score": 0.9952,
+      "support": 312.0
+    },
+    "erythroblast": {
+      "precision": 0.9866666666666667,
+      "recall": 0.9548387096774194,
+      "f1-score": 0.9704918032786886,
+      "support": 155.0
+    },
+    "immature granulocytes": {
+      "precision": 0.911864406779661,
+      "recall": 0.9275862068965517,
+      "f1-score": 0.9196581196581196,
+      "support": 290.0
+    },
+    "lymphocyte": {
+      "precision": 0.9672131147540983,
+      "recall": 0.9672131147540983,
+      "f1-score": 0.9672131147540983,
+      "support": 122.0
+    },
+    "monocyte": {
+      "precision": 0.9370629370629371,
+      "recall": 0.9370629370629371,
+      "f1-score": 0.9370629370629371,
+      "support": 143.0
+    },
+    "neutrophil": {
+      "precision": 0.9791044776119403,
+      "recall": 0.984984984984985,
+      "f1-score": 0.9820359281437125,
+      "support": 333.0
+    },
+    "platelet": {
+      "precision": 0.9915611814345991,
+      "recall": 1.0,
+      "f1-score": 0.9957627118644068,
+      "support": 235.0
+    },
+    "accuracy": 0.9661214953271028,
+    "macro avg": {
+      "precision": 0.964475119583753,
+      "recall": 0.9597896113430793,
+      "f1-score": 0.962036863456124,
+      "support": 1712.0
+    },
+    "weighted avg": {
+      "precision": 0.9662281889610336,
+      "recall": 0.9661214953271028,
+      "f1-score": 0.9661062273955964,
+      "support": 1712.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      111,
+      1,
+      0,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    [
+      0,
+      311,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      148,
+      5,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      6,
+      0,
+      2,
+      269,
+      1,
+      6,
+      6,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      4,
+      118,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      8,
+      0,
+      134,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      4,
+      0,
+      1,
+      328,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      235
+    ]
+  ]
+}

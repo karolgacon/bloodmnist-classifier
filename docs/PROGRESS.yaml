@@ -1,6 +1,6 @@
 # Źródło prawdy postępu projektu — aktualizuj przy każdej sesji / agencie.
 # Instrukcje: docs/AGENTS.md
-# Ostatnia aktualizacja: 2026-12-13 (O4 — XAI, integracja i przygotowanie D20)
+# Ostatnia aktualizacja: 2026-12-13 (O3 — ResNet-18, tuning na val, ablacja, zamrożony checkpoint)
 
 schema_version: 1
 
@@ -243,44 +243,64 @@ tasks:
     phase: 2
     owner: O3
     title: resnet.py MedMNIST-style
-    status: todo
+    status: done
+    notes: Stem 3×3, Identity zamiast max-pool, layer4[-1], logity (B, 8). Bramka w tests/test_cnn.py.
     artifacts:
       - src/models/resnet.py
+      - tests/test_cnn.py
   - id: O3-02
     phase: 2
     owner: O3
     title: train_cnn.py — pętla, logi, early stopping
-    status: todo
+    status: done
+    notes: Adam, batch 64, patience 10, seed 42. Rekord val i log CSV. Najlepsza epoka zamrożonego biegu to 32.
     artifacts:
       - src/models/train_cnn.py
       - scripts/train_cnn.py
+      - reports/results/val/cnn_train_log.csv
+      - reports/results/val/cnn_resnet18.json
   - id: O3-03
     phase: 2
     owner: O3
     title: Tuning hiperparametrów CNN (val)
-    status: todo
+    status: done
+    notes: Siatka 9 par, wybór po macro F1 na val. Zwycięzca lr 0,001, weight decay 1e-5, val macro F1 0,962.
+    artifacts:
+      - reports/results/cnn_tuning.json
+      - reports/results/val/cnn_trials/
   - id: O3-04
     phase: 2
     owner: O3
     title: Ablacja CNN z/bez augmentacji
-    status: todo
+    status: done
+    notes: Ta sama para lr/weight decay. Z augmentacją macro F1 0,962, bez 0,942. Do best_cnn.pt idzie wariant z augmentacją.
+    artifacts:
+      - reports/results/val/cnn_resnet18_no_aug.json
+      - reports/results/val/cnn_train_log_no_aug.csv
   - id: O3-05
     phase: 2
     owner: O3
     title: best_cnn.pt + predict_proba dla Streamlit
-    status: todo
+    status: done
+    notes: Lokalny checkpoint (gitignore). load_cnn daje 8 logitów, predict_proba sumuje się do 1, powtórna ocena val zgodna z rekordem. Bez ewaluacji testu.
     artifacts:
       - models/best_cnn.pt
+      - reports/results/cnn_frozen_config.json
   - id: O3-06
     phase: 2
     owner: O3
     title: Porównanie z benchmarkiem MedMNIST w raporcie
-    status: todo
+    status: blocked
+    notes: Czeka na rekord testowy D20 (reports/results/cnn_resnet18.json, split test). O3 nie uruchamia evaluate_cnn_test.py.
   - id: O3-07
     phase: 2
     owner: O3
     title: Tekst raportu — modelowanie (CNN)
-    status: todo
+    status: done
+    notes: Szkic walidacyjny w reports/text/03_modelowanie_cnn.md. Krzywe reports/figures/cnn_learning_curves.png. Bez metryk testu.
+    artifacts:
+      - reports/text/03_modelowanie_cnn.md
+      - reports/figures/cnn_learning_curves.png
 
   # --- O4 XAI & integracja ---
   - id: O4-01
@@ -361,7 +381,7 @@ grade_checklist:
   official_split_and_citations: true
   baseline_sklearn_cnn_benchmark: false
   macro_metrics_and_per_class: false
-  tuning_documented: false
+  tuning_documented: true
   gradcam_and_shap: false
   error_analysis_figures: false
   streamlit_and_readme: true

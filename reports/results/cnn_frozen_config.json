@@ -1,0 +1,19 @@
+{
+  "model_name": "resnet18",
+  "architecture": "resnet18_28",
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "batch_size": 64,
+  "max_epochs": 50,
+  "epochs_ran": 42,
+  "best_epoch": 32,
+  "best_val_loss": 0.09330181554656163,
+  "early_stopping_patience": 10,
+  "augment": true,
+  "seed": 42,
+  "selection_metric": "f1_macro",
+  "checkpoint": "models/best_cnn.pt",
+  "metrics_record": "reports/results/val/cnn_resnet18.json",
+  "selection_note": "Jako models/best_cnn.pt zapisano wariant z augmentacją, ponieważ na walidacji miał wyższe macro F1 (0.962 wobec 0.942)."
+}
