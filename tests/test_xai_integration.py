@@ -115,7 +115,7 @@ def test_streamlit_gradcam_survives_metrics_selection(tmp_path, monkeypatch):
     assert has_map()
     assert calls == [None]
 
-    widget("Klasa do wyjaśnienia").set_value(1).run()
+    widget("Typ komórki do wyjaśnienia").set_value(1).run()
     assert not has_map()
     app.button[0].click().run()
     assert has_map()

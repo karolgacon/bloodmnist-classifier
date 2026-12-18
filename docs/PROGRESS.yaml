@@ -342,7 +342,7 @@ tasks:
     owner: O4
     title: Streamlit — 4 zakładki produkcyjne
     status: done
-    notes: Sprawdzono w Chrome cztery zakładki, obie galerie, oba modele i obsługę plików. Mapa Grad-CAM pozostaje po zmianie metryk i jest przypisana do obrazu, klasy oraz wersji wag.
+    notes: Sprawdzono w Chrome cztery zakładki, obie galerie, oba modele i obsługę plików. Opisano procenty predykcji, a trwałą mapę Grad-CAM pokazano obok obrazu wejściowego.
     artifacts:
       - src/app/streamlit_app.py
   - id: O4-05

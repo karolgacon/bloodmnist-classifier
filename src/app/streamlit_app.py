@@ -48,7 +48,7 @@ def choose_image(records: list[dict]):
     }
     sources = {"Galeria walidacyjna": "val"}
     if completed_test:
-        sources["Galeria testowa (D20)"] = "test"
+        sources["Galeria testowa"] = "test"
     choice = st.radio("Źródło obrazu", [*sources, "Własny obraz"], horizontal=True)
     if choice == "Własny obraz":
         upload = st.file_uploader("Wybierz obraz komórki", type=["png", "jpg", "jpeg", "webp"])
@@ -78,6 +78,17 @@ def show_top_three(probabilities):
     for label in top:
         score = float(probabilities[label])
         st.progress(score, text=f"{CLASS_NAMES_PL[label]}  {score:.1%}")
+
+
+def sklearn_model_label(model):
+    estimator = getattr(model, "named_steps", {}).get("model", model)
+    model_ids = {"LogisticRegression": "logistic_regression", "RandomForestClassifier": "random_forest"}
+    estimator_name = type(estimator).__name__
+    model_id = model_ids.get(estimator_name)
+    if estimator_name == "SVC" and estimator.kernel == "rbf":
+        model_id = "svm_rbf"
+    label = MODEL_LABELS_PL.get(model_id)
+    return f"{label} (model klasyczny)" if label else "Model klasyczny"
 
 
 def show_metrics(records):
@@ -126,7 +137,7 @@ def show_metrics(records):
 
 def show_gradcam(image):
     st.subheader("Grad-CAM dla ResNet-18")
-    st.write("Mapa wskazuje obszary obrazu, które wspierają wynik wybranej klasy CNN.")
+    st.write("Ciepłe kolory na mapie wskazują obszary obrazu, które wspierają wynik ResNet-18 dla wybranego typu komórki.")
     if not CNN_WEIGHTS.is_file():
         st.info("Grad-CAM będzie dostępny po dodaniu models/best_cnn.pt.")
         return
@@ -135,8 +146,8 @@ def show_gradcam(image):
         return
 
     requested = st.selectbox(
-        "Klasa do wyjaśnienia", [None, *CLASS_NAMES_PL],
-        format_func=lambda value: CLASS_NAMES_PL.get(value, "Najwyższy wynik modelu"),
+        "Typ komórki do wyjaśnienia", [None, *CLASS_NAMES_PL],
+        format_func=lambda value: CLASS_NAMES_PL.get(value, "Typ wskazany przez ResNet-18"),
     )
     generate = st.button("Pokaż mapę Grad-CAM")
     try:
@@ -152,8 +163,11 @@ def show_gradcam(image):
         result = st.session_state.get("gradcam_result")
         if result is not None and result[0] == selection:
             _, overlay, target = result
-            st.image(overlay.resize((224, 224), Image.Resampling.NEAREST), width=224,
-                     caption=f"Grad-CAM — {CLASS_NAMES_PL[target]}")
+            st.image(
+                [panel.resize((224, 224), Image.Resampling.NEAREST) for panel in (image, overlay)],
+                caption=["Obraz wejściowy", f"Grad-CAM — {CLASS_NAMES_PL[target]}"],
+                width=224,
+            )
     except (OSError, ValueError, RuntimeError, TypeError, KeyError, AttributeError, UnpicklingError) as error:
         st.error(f"Grad-CAM jest niedostępny. {error}")
 
@@ -181,20 +195,23 @@ def main():
                 caption = CLASS_NAMES_PL[label] if label is not None else "Wejście modelu"
                 st.image(image.resize((224, 224), Image.Resampling.NEAREST), caption=caption, width=224)
         with results_column:
-            st.subheader("Trzy najbardziej prawdopodobne klasy")
+            st.subheader("Przewidywane typy komórek")
+            st.caption("Procenty dotyczą wybranego obrazu. Każdy model pokazuje trzy najwyższe wyniki spośród ośmiu typów.")
             for name, path, predictor in (
-                ("ResNet-18", CNN_WEIGHTS, cnn_probabilities),
-                ("Najlepszy model klasyczny", BEST_MODEL_PATH, sklearn_probabilities),
+                ("ResNet-18 (sieć neuronowa)", CNN_WEIGHTS, cnn_probabilities),
+                ("Model klasyczny", BEST_MODEL_PATH, sklearn_probabilities),
             ):
                 if not path.is_file():
                     st.info(f"{name} będzie dostępny po dodaniu {path.name} do katalogu models/.")
                     continue
                 if image is not None:
-                    st.markdown(f"**{name}**")
                     try:
                         model, lock = cached_model(path, path.stat().st_mtime_ns)
                         with lock:
                             scores = predictor(model, np.asarray(image)[None])[0]
+                        if path == BEST_MODEL_PATH:
+                            name = sklearn_model_label(model)
+                        st.markdown(f"**{name}**")
                         show_top_three(scores)
                     except (OSError, ValueError, RuntimeError, TypeError, KeyError, AttributeError, UnpicklingError) as error:
                         st.error(f"Predykcja modelu jest niedostępna. {error}")
