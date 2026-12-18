@@ -1,24 +1,24 @@
 # Źródło prawdy postępu projektu — aktualizuj przy każdej sesji / agencie.
 # Instrukcje: docs/AGENTS.md
-# Ostatnia aktualizacja: 2026-12-13 (O3 — ResNet-18, tuning na val, ablacja, zamrożony checkpoint)
+# Ostatnia aktualizacja: 2026-12-18 (O4 — D20, analiza błędów, raport i prezentacja)
 
 schema_version: 1
 
 team:
-  - name: Mateusz
+  - name: Mateusz Fudala
     role_id: O1
-  - name: Julia
+  - name: Julia Golonka
     role_id: O2
-  - name: Marcin
+  - name: Marcin Fortuna
     role_id: O3
-  - name: Karol
+  - name: Karol Gacoń
     role_id: O4
 
 role_assignment:
-  O1: Mateusz
-  O2: Julia
-  O3: Marcin
-  O4: Karol
+  O1: Mateusz Fudala
+  O2: Julia Golonka
+  O3: Marcin Fortuna
+  O4: Karol Gacoń
 
 status_legend:
   todo: Do zrobienia
@@ -31,21 +31,22 @@ milestones:
     label: data_contract zatwierdzony
     due: dzień 3
     status: in_progress
-    notes: data_contract.md gotowy (O1-05) — czeka na potwierdzenie O2 (Julia) i O3 (Marcin)
+    notes: Zgodność potoków O2 i O3 potwierdzają testy. Osobne potwierdzenie kontraktu przez O2 i O3 pozostaje otwarte.
   D10:
     label: metrics_schema używany przez O2 i O3
     due: dzień 10
-    status: in_progress
-    notes: Rekordy walidacyjne O2 dostępne. Do potwierdzenia rekord O3.
+    status: done
+    notes: Zweryfikowano wspólny format rekordów O2 i O3 na val i teście.
   D17:
     label: Zamrożone hiperparametry
     due: dzień 17
-    status: todo
+    status: done
+    notes: Utrwalono konfiguracje i sumy kontrolne zamrożonych modeli w reports/results/d20_frozen_models.json.
   D20:
     label: Test day (tylko inference)
     due: dzień 20
-    status: blocked
-    notes: Procedura w docs/D20_TEST_DAY.md. Rekord testowy CNN zapisany (O3-06). Sesja nadal czeka na ewaluację sklearn, leaderboard i galerie O4 oraz na D17.
+    status: done
+    notes: Zachowano wynik CNN O3 i wykonano jednorazową ocenę modeli klasycznych. Udokumentowano wyniki, predykcje i ranking w docs/D20_TEST_DAY.md.
 
 tasks:
   # --- Faza 1: sesja wspólna (repo) ---
@@ -181,10 +182,11 @@ tasks:
     phase: 2
     owner: O2
     title: Majority baseline na test
-    status: in_progress
-    notes: DummyClassifier(most_frequent) — val macro F1 0.041, acc 0.195; wynik na test na D20 (scripts/evaluate_sklearn_test.py)
+    status: done
+    notes: DummyClassifier(most_frequent) osiągnął macro F1 0,0407 i accuracy 0,1947 na teście.
     artifacts:
       - reports/results/val/sklearn_majority_baseline.json
+      - reports/results/sklearn_majority_baseline.json
   - id: O2-03
     phase: 2
     owner: O2
@@ -222,19 +224,19 @@ tasks:
     phase: 2
     owner: O2
     title: Ewaluacja test + sklearn JSON + CM
-    status: in_progress
-    notes: modele zapisane (models/sklearn_*.joblib, best_sklearn.joblib = SVM; joblib w .gitignore — odtworzyć przez scripts/train_sklearn.py); ewaluacja test dopiero na D20 — python scripts/evaluate_sklearn_test.py (src/models/evaluate_sklearn.py, osobno od treningu) → reports/results/sklearn_*.json + reports/figures/confusion_matrix_sklearn.png
+    status: done
+    notes: D20 wykonał ocenę czterech zamrożonych potoków po odtworzeniu ich na train. SVM osiągnął macro F1 0,8482. Wagi odtwarza scripts/refit_frozen_sklearn.py.
     artifacts:
       - reports/results/sklearn_tuning.json
-      - reports/results/val/
-      - reports/figures/sklearn_*.png
-      - models/best_sklearn.joblib
+      - reports/results/test_predictions/
+      - reports/figures/confusion_matrix_sklearn.png
+      - scripts/refit_frozen_sklearn.py
   - id: O2-08
     phase: 2
     owner: O2
     title: Tekst raportu — modelowanie (część klasyczna)
-    status: in_progress
-    notes: szkic reports/text/03_modelowanie_klasyczne.md (CV + val, analiza per klasa); tabela test do uzupełnienia po D20
+    status: done
+    notes: Rozdział obejmuje CV, walidację, tabelę testową modeli klasycznych i analizę klas.
     artifacts:
       - reports/text/03_modelowanie_klasyczne.md
 
@@ -282,7 +284,7 @@ tasks:
     owner: O3
     title: best_cnn.pt + predict_proba dla Streamlit
     status: done
-    notes: Lokalny checkpoint (gitignore). load_cnn daje 8 logitów, predict_proba sumuje się do 1, powtórna ocena val zgodna z rekordem. Bez ewaluacji testu.
+    notes: Opublikowano zamrożony checkpoint. Odtworzono jego macierz na val i sprawdzono predykcję w Streamlit.
     artifacts:
       - models/best_cnn.pt
       - reports/results/cnn_frozen_config.json
@@ -301,7 +303,7 @@ tasks:
     owner: O3
     title: Tekst raportu — modelowanie (CNN)
     status: done
-    notes: Szkic walidacyjny w reports/text/03_modelowanie_cnn.md. Krzywe reports/figures/cnn_learning_curves.png. Bez metryk testu.
+    notes: Raport opisuje architekturę, krzywe uczenia i wpływ augmentacji oraz zestawia wynik testu z benchmarkiem.
     artifacts:
       - reports/text/03_modelowanie_cnn.md
       - reports/figures/cnn_learning_curves.png
@@ -311,10 +313,12 @@ tasks:
     phase: 2
     owner: O4
     title: gradcam.py
-    status: blocked
-    notes: Implementacja i testy gotowe. Weryfikacja i analiza map modelu projektu czekają na O3-01/O3-05.
+    status: done
+    notes: Sprawdzono zamrożony ResNet-18 oraz wygenerowano mapy dla 9 pomyłek i 3 trafień na teście.
     artifacts:
       - src/explain/gradcam.py
+      - tests/test_gradcam_cnn.py
+      - reports/figures/errors/test/cnn_resnet18/
   - id: O4-02
     phase: 2
     owner: O4
@@ -328,8 +332,8 @@ tasks:
     phase: 2
     owner: O4
     title: error_analysis.py + galeria błędów
-    status: blocked
-    notes: Macierz, pary i galerie SVM na walidacji gotowe. Analiza końcowa oraz galerie Grad-CAM czekają na O3-05 i predykcje D20.
+    status: done
+    notes: Opublikowano galerie, macierze i pary błędów SVM i CNN oraz komentarz do map Grad-CAM.
     artifacts:
       - scripts/error_analysis.py
       - reports/figures/errors/
@@ -338,39 +342,43 @@ tasks:
     owner: O4
     title: Streamlit — 4 zakładki produkcyjne
     status: done
-    notes: Wdrożono cztery zakładki i sprawdzono aplikację z modelem klasycznym. Weryfikacja z wagami CNN zależy od O4-01.
+    notes: Sprawdzono cztery zakładki na zamrożonych modelach, galerię testową, ranking pięciu modeli oraz Grad-CAM.
     artifacts:
       - src/app/streamlit_app.py
   - id: O4-05
     phase: 2
     owner: O4
     title: leaderboard.csv (make_results_table.py)
-    status: blocked
-    notes: Ranking i wykres czterech modeli klasycznych na walidacji gotowe. Tabela końcowa czeka na wspólny test D20.
+    status: done
+    notes: Ranking i wykres obejmują pięć modeli, posortowanych według macro F1 na oficjalnym teście.
     artifacts:
       - scripts/make_results_table.py
       - reports/results/leaderboard.csv
       - reports/figures/leaderboard_f1_macro_val.png
+      - reports/figures/leaderboard_f1_macro_test.png
   - id: O4-06
     phase: 2
     owner: O4
     title: Organizacja test day (D20)
-    status: blocked
-    notes: Przygotowano procedurę i skrypty zapisujące predykcje. Termin i wykonanie zależą od zamrożenia modeli przez zespół.
+    status: done
+    notes: Zebrano metryki i zachowano etykiety wszystkich modeli. Zapisano konfiguracje przed testem oraz przebieg D20.
     artifacts:
       - docs/D20_TEST_DAY.md
-      - scripts/evaluate_cnn_test.py
+      - reports/results/d20_frozen_models.json
+      - reports/results/test_predictions/
   - id: O4-07
     phase: 2
     owner: O4
     title: Raport końcowy .docx/.pdf + sekcje 4–6
-    status: blocked
-    notes: Wersja robocza DOCX/PDF gotowa. Finalizacja zależy od tekstu i ablacji O3, D20 oraz dostępności szablonu wskazanego w planie.
+    status: done
+    notes: Raport złożony na uczelnianym szablonie i uzupełniony o D20, obrazy, porównanie z benchmarkiem i ablację. Dodano prezentację.
     artifacts:
       - reports/text/01_wstep.md
+      - reports/text/03_porownanie_test.md
       - reports/text/04_06_interpretacja_i_integracja.md
-      - reports/raport_roboczy.docx
-      - reports/raport_roboczy.pdf
+      - reports/raport_koncowy_umwdm.docx
+      - reports/raport_koncowy_umwdm.pdf
+      - reports/prezentacja_umwdm.pptx
       - docs/O4_STATUS.md
 
   # --- Wspólne / checklist oceny ---
@@ -378,16 +386,16 @@ tasks:
     phase: 2
     owner: team
     title: Checklist pod maksymalną ocenę (PLAN §)
-    status: todo
-    notes: Odznacz w docs/PLAN_IMPLEMENTACJI.md gdy spełnione
+    status: done
+    notes: Checklistę w docs/PLAN_IMPLEMENTACJI.md uzupełniono po zebraniu końcowych artefaktów.
 
 grade_checklist:
   official_split_and_citations: true
-  baseline_sklearn_cnn_benchmark: false
-  macro_metrics_and_per_class: false
+  baseline_sklearn_cnn_benchmark: true
+  macro_metrics_and_per_class: true
   tuning_documented: true
-  gradcam_and_shap: false
-  error_analysis_figures: false
+  gradcam_and_shap: true
+  error_analysis_figures: true
   streamlit_and_readme: true
-  reproducibility: false
+  reproducibility: true
   ethics_and_limitations: true

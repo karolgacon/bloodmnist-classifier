@@ -1,0 +1,162 @@
+{
+  "model_name": "majority_baseline",
+  "split": "test",
+  "seed": 42,
+  "hyperparameters": {
+    "strategy": "most_frequent",
+    "pca_components": null
+  },
+  "metrics": {
+    "accuracy": 0.19467991815258695,
+    "balanced_accuracy": 0.125,
+    "f1_macro": 0.04073892830927331,
+    "auc_macro_ovr": 0.5
+  },
+  "classification_report": {
+    "basophil": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 244.0
+    },
+    "eosinophil": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 624.0
+    },
+    "erythroblast": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 311.0
+    },
+    "immature granulocytes": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 579.0
+    },
+    "lymphocyte": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 243.0
+    },
+    "monocyte": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 284.0
+    },
+    "neutrophil": {
+      "precision": 0.19467991815258695,
+      "recall": 1.0,
+      "f1-score": 0.32591142647418647,
+      "support": 666.0
+    },
+    "platelet": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 470.0
+    },
+    "accuracy": 0.19467991815258695,
+    "macro avg": {
+      "precision": 0.02433498976907337,
+      "recall": 0.125,
+      "f1-score": 0.04073892830927331,
+      "support": 3421.0
+    },
+    "weighted avg": {
+      "precision": 0.037900270531897956,
+      "recall": 0.19467991815258695,
+      "f1-score": 0.06344840983098748,
+      "support": 3421.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      244,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      624,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      311,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      579,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      243,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      284,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      666,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      470,
+      0
+    ]
+  ],
+  "cv_f1_macro_mean": 0.040765621430892456,
+  "cv_f1_macro_std": 1.9017122608073214e-05
+}

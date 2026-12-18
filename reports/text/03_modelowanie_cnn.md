@@ -1,7 +1,5 @@
 # 3. Modelowanie i ewaluacja — CNN (O3)
 
-> **Status szkicu:** sekcje 3.6–3.10 opisują walidację. Sekcja 3.11 podaje jednorazową ewaluację testową zamrożonego CNN.
-
 ## 3.6. Architektura
 
 Główny model to ResNet-18 w wariancie MedMNIST dla obrazów 28×28 (`src/models/resnet.py`, `build_resnet18`). Stem 7×7 ze skokiem 2 oraz max-pool na wejściu zastąpiono konwolucją 3×3 ze skokiem 1 i warstwą `Identity`. Dzięki temu bloki residualne dostają mapę w pełnej rozdzielczości wejścia. Ostatni blok przestrzenny to `layer4[-1]` (punkt zaczepienia Grad-CAM po stronie O4). Głowa ma 8 logitów, po jednej klasie BloodMNIST. Wag ImageNet nie używano.
@@ -29,7 +27,7 @@ Ten sam przepis (architektura, lr = 0,001, weight decay = 10⁻⁵, seed 42) pus
 | Z augmentacją | 32 | 0,093 | 0,966 | 0,960 | 0,962 | 0,999 |
 | Bez augmentacji | 12 | 0,185 | 0,948 | 0,936 | 0,942 | 0,997 |
 
-Augmentacja podnosi macro F1 o 2,0 pp i obniża stratę walidacyjną. Bieg bez niej wcześniej się zatrzymuje (epoka 12), co pasuje do szybszego dopasowania do niezaburzonych obrazów treningowych.
+Augmentacja podnosi macro F1 o 2,0 pp i obniża stratę walidacyjną. Bieg bez augmentacji osiągnął minimalną stratę walidacyjną w epoce 12 i zakończył się w epoce 22.
 
 Jako `models/best_cnn.pt` zapisano wariant z augmentacją, ponieważ na walidacji miał wyższe macro F1 (0,962 wobec 0,942). Konfiguracja jest w `reports/results/cnn_frozen_config.json`.
 
@@ -61,6 +59,6 @@ Zamrożony checkpoint oceniono raz na oficjalnym teście (3 421 obrazów). Hiper
 | ResNet-18, test | 0,9585 | 0,950 | 0,954 | 0,9979 |
 | MedMNIST v2, ResNet-18 @28 | 0,958 | — | — | 0,998 |
 
-Accuracy jest o 0,0005 wyższa od opublikowanej, macro-AUC o 0,00005 niższa. Po zaokrągleniu do trzech miejsc obie liczby pokrywają się z benchmarkiem (0,958 i 0,998). Próg planu, accuracy testu co najmniej 0,93, jest spełniony. Rozjazd jest mniejszy niż typowa różnica między walidacją (accuracy 0,966, macro-AUC 0,999) a testem.
+Accuracy jest o 0,0005 wyższa od opublikowanej, a macro-AUC o 0,00005 niższa. Po zaokrągleniu do trzech miejsc obie liczby pokrywają się z benchmarkiem (0,958 i 0,998). Model przekroczył próg accuracy 0,93. Różnica względem benchmarku jest mniejsza niż zaobserwowana różnica między walidacją a testem projektu.
 
 Na teście najniższe F1 mają niedojrzałe granulocyty (0,907) i monocyt (0,912); bazofil ma 0,935. Najwyższe są płytka krwi (0,999) i eozynofil (0,994). Macierz pomyłek jest w rekordzie testowym.

@@ -56,3 +56,16 @@ def test_error_pairs_keep_direction_and_normalize_by_actual_class():
     errors, correct = select_examples(labels, predicted, pairs)
     assert sorted(errors) == [0, 1, 3]
     assert sorted(correct) == [2, 4, 5]
+
+
+def test_leaderboard_distinguishes_cnn_ablation_on_validation(tmp_path):
+    val_dir = tmp_path / "val"
+    val_dir.mkdir()
+    labels = np.arange(8)
+    for augment, name, predicted in [
+        (True, "cnn_resnet18.json", labels),
+        (False, "cnn_resnet18_no_aug.json", np.roll(labels, 1)),
+    ]:
+        record = build_metrics_record("resnet18", "val", {"augment": augment}, compute_metrics(labels, predicted))
+        (val_dir / name).write_text(json.dumps(record), encoding="utf-8")
+    assert [r["model_name"] for r in ranked_records(load_records(tmp_path), "val")] == ["resnet18", "resnet18_no_aug"]

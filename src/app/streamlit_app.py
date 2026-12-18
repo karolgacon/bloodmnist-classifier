@@ -21,7 +21,7 @@ from src.explain.gradcam import gradcam, overlay_gradcam
 from src.explain.inference import CNN_WEIGHTS, cnn_probabilities, load_cnn, prepare_image, sklearn_probabilities
 from src.models.train_sklearn import BEST_MODEL_PATH, MODEL_LABELS_PL, load_best_sklearn
 
-MODEL_NAMES_PL = {**MODEL_LABELS_PL, "resnet18": "ResNet-18"}
+MODEL_NAMES_PL = {**MODEL_LABELS_PL, "resnet18": "ResNet-18", "resnet18_no_aug": "ResNet-18 bez augmentacji"}
 METRIC_NAMES_PL = {
     "accuracy": "Accuracy",
     "balanced_accuracy": "Balanced accuracy",
@@ -84,7 +84,7 @@ def show_metrics(records):
     if not records:
         st.info("Wyniki pojawią się po zapisaniu metryk modeli w reports/results/.")
         return
-    splits = [split for split in SPLIT_LABELS if ranked_records(records, split)]
+    splits = [split for split in ("test", "val") if ranked_records(records, split)]
     split = st.selectbox("Zbiór", splits, format_func=SPLIT_LABELS.get)
     ranked = ranked_records(records, split)
     rows = [

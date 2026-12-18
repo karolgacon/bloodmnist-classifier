@@ -1,0 +1,37 @@
+true_class,predicted_class,count,fraction_of_true_class
+Monocyt,Niedojrzałe granulocyty,60,0.2112676056338028
+Bazofil,Niedojrzałe granulocyty,41,0.1680327868852459
+Niedojrzałe granulocyty,Neutrofil,37,0.06390328151986183
+Neutrofil,Niedojrzałe granulocyty,35,0.052552552552552555
+Niedojrzałe granulocyty,Bazofil,30,0.05181347150259067
+Niedojrzałe granulocyty,Monocyt,24,0.04145077720207254
+Bazofil,Monocyt,22,0.09016393442622951
+Eozynofil,Neutrofil,22,0.035256410256410256
+Limfocyt,Niedojrzałe granulocyty,21,0.08641975308641975
+Neutrofil,Eozynofil,21,0.03153153153153153
+Erytroblast,Niedojrzałe granulocyty,15,0.04823151125401929
+Limfocyt,Erytroblast,13,0.053497942386831275
+Niedojrzałe granulocyty,Limfocyt,11,0.018998272884283247
+Niedojrzałe granulocyty,Eozynofil,10,0.017271157167530225
+Monocyt,Bazofil,10,0.035211267605633804
+Eozynofil,Niedojrzałe granulocyty,9,0.014423076923076924
+Erytroblast,Limfocyt,9,0.028938906752411574
+Erytroblast,Neutrofil,9,0.028938906752411574
+Niedojrzałe granulocyty,Erytroblast,9,0.015544041450777202
+Limfocyt,Bazofil,9,0.037037037037037035
+Neutrofil,Erytroblast,7,0.010510510510510511
+Monocyt,Neutrofil,6,0.02112676056338028
+Bazofil,Limfocyt,5,0.020491803278688523
+Limfocyt,Neutrofil,5,0.0205761316872428
+Erytroblast,Bazofil,4,0.012861736334405145
+Erytroblast,Monocyt,4,0.012861736334405145
+Bazofil,Eozynofil,3,0.012295081967213115
+Monocyt,Limfocyt,3,0.01056338028169014
+Eozynofil,Limfocyt,2,0.003205128205128205
+Erytroblast,Płytka krwi,2,0.006430868167202572
+Neutrofil,Limfocyt,2,0.003003003003003003
+Eozynofil,Bazofil,1,0.0016025641025641025
+Eozynofil,Monocyt,1,0.0016025641025641025
+Eozynofil,Płytka krwi,1,0.0016025641025641025
+Erytroblast,Eozynofil,1,0.003215434083601286
+Płytka krwi,Erytroblast,1,0.002127659574468085

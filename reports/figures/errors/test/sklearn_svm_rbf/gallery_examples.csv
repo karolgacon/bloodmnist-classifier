@@ -1,0 +1,13 @@
+index,true_class,predicted_class,correct
+432,Monocyt,Niedojrzałe granulocyty,False
+2721,Bazofil,Niedojrzałe granulocyty,False
+2292,Niedojrzałe granulocyty,Neutrofil,False
+1499,Neutrofil,Niedojrzałe granulocyty,False
+2135,Niedojrzałe granulocyty,Bazofil,False
+3084,Niedojrzałe granulocyty,Monocyt,False
+400,Bazofil,Monocyt,False
+2002,Eozynofil,Neutrofil,False
+1027,Limfocyt,Niedojrzałe granulocyty,False
+322,Neutrofil,Neutrofil,True
+1799,Monocyt,Monocyt,True
+3338,Płytka krwi,Płytka krwi,True

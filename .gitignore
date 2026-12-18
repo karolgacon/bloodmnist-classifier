@@ -21,19 +21,25 @@ reports/figures/**/*.png
 !reports/figures/sklearn_*.png
 !reports/figures/confusion_matrix_sklearn.png
 !reports/figures/leaderboard_f1_macro_val.png
+!reports/figures/leaderboard_f1_macro_test.png
+!reports/figures/cnn_learning_curves.png
 !reports/figures/errors/val/sklearn_svm_rbf/*.png
 !reports/figures/errors/val/shap/shap_importance.png
+!reports/figures/errors/test/cnn_resnet18/*.png
+!reports/figures/errors/test/sklearn_svm_rbf/*.png
 reports/figures/errors/**/*.csv
 !reports/figures/errors/val/sklearn_svm_rbf/*.csv
 !reports/figures/errors/val/shap/shap_importance.csv
 !reports/figures/errors/val/shap/shap_examples.csv
+!reports/figures/errors/test/cnn_resnet18/*.csv
+!reports/figures/errors/test/sklearn_svm_rbf/*.csv
 reports/results/*.json
 reports/results/*.csv
-reports/results/test_predictions/
 !reports/results/metrics_schema.json
 !reports/results/dataset_stats.json
 !reports/results/sklearn_*.json
 !reports/results/cnn_*.json
+!reports/results/d20_frozen_models.json
 !reports/results/leaderboard.csv
 !reports/results/.gitkeep
 
