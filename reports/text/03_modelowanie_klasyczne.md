@@ -1,7 +1,5 @@
 # 3. Modelowanie i ewaluacja — modele klasyczne (O2)
 
-> **Status szkicu:** wyniki dotyczą walidacji krzyżowej (train) i zbioru **walidacyjnego**. Wyniki na zbiorze testowym zostaną uzupełnione po test day (D20) — `python scripts/evaluate_sklearn_test.py` → `reports/results/sklearn_*.json`. Miejsca do uzupełnienia oznaczono **[TEST]**.
-
 ## 3.1. Reprezentacja cech
 
 Modele scikit-learn otrzymują obraz jako wektor 28·28·3 = 2 352 wartości pikseli, standaryzowanych (`StandardScaler`) cecha po cesze (sekcja 2.3). Dla SVM z jądrem RBF wymiar redukowano dodatkowo metodą PCA. Skaler, PCA i model tworzą jeden obiekt `Pipeline` (`src/features/tabular.py`, `src/models/train_sklearn.py`), dzięki czemu podczas walidacji krzyżowej wszystkie transformacje są dopasowywane wyłącznie do foldów uczących i nie dochodzi do wycieku informacji.
@@ -52,14 +50,16 @@ Metryki: accuracy, **balanced accuracy** (średnia czułość po klasach), **mac
 
 Czasy zmierzono na 8-rdzeniowym CPU.
 
-**Tabela 3.2.** Wyniki na zbiorze testowym — **[TEST]** uzupełnić po D20 z `reports/results/sklearn_*.json`.
+**Tabela 3.2.** Wyniki na oficjalnym zbiorze testowym (3 421 obrazów).
 
 | Model | Accuracy | Balanced acc. | Macro F1 | Macro AUC |
 |---|---|---|---|---|
-| Baseline | | | | |
-| Regresja logistyczna | | | | |
-| Las losowy | | | | |
-| SVM RBF | | | | |
+| Baseline | 0,195 | 0,125 | 0,041 | 0,500 |
+| Regresja logistyczna | 0,812 | 0,809 | 0,793 | 0,973 |
+| Las losowy | 0,843 | 0,813 | 0,821 | 0,977 |
+| **SVM RBF** | **0,864** | **0,841** | **0,848** | **0,983** |
+
+Przed D20 odtworzono potoki na train z parametrami zapisanymi przez O2. Sprawdzono je na val. W macierzy pomyłek odtworzonej regresji logistycznej jedno zliczenie przesunęło się między komórkami. Różnice i sumy kontrolne opisuje `reports/results/d20_frozen_models.json`.
 
 Kolejność modeli jest taka sama w walidacji krzyżowej i na zbiorze walidacyjnym, a wszystkie modele przewyższają baseline o rząd wielkości. Wyniki na zbiorze walidacyjnym są o ok. 3 pp wyższe niż w CV, ponieważ model końcowy uczono na całym zbiorze treningowym (o 50% większym niż fold uczący w CV). Najlepszym modelem klasycznym jest **SVM RBF** — zapisany jako `models/best_sklearn.joblib` (przeznaczony do aplikacji Streamlit i analizy SHAP, sekcja 4).
 
@@ -84,10 +84,10 @@ Kolejność modeli jest taka sama w walidacji krzyżowej i na zbiorze walidacyjn
 
 Regresja logistyczna, jako model liniowy, najsłabiej radzi sobie z trudnymi klasami (F1 0,63–0,69) — liniowa granica w przestrzeni pikseli słabo je oddziela. Nieliniowy SVM poprawia względem niej F1 monocytów o 13 pp, niedojrzałych granulocytów o 10 pp, a bazofili o 8,5 pp.
 
-## 3.6. Podsumowanie części klasycznej
+## Podsumowanie części klasycznej
 
 - Wszystkie modele klasyczne znacząco przewyższają baseline (macro F1 0,81–0,86 vs 0,04 na zbiorze walidacyjnym).
-- Najlepszy model klasyczny: **SVM RBF na 150 składowych PCA** — macro F1 0,858, macro AUC 0,986 na zbiorze walidacyjnym; **[TEST]** na zbiorze testowym.
+- **SVM RBF na 150 składowych PCA** uzyskał macro F1 0,858 i macro AUC 0,986 na walidacji oraz 0,848 i 0,983 na teście.
 - Główne źródło błędów: rozróżnienie niedojrzałych granulocytów od monocytów i bazofili.
 - Ograniczenie podejścia: cechy pikselowe nie uwzględniają struktury przestrzennej obrazu, a wyjaśnienia (SHAP, sekcja 4) dotyczą składowych PCA lub pikseli, a nie cech morfologicznych komórki.
 
@@ -95,7 +95,7 @@ Regresja logistyczna, jako model liniowy, najsłabiej radzi sobie z trudnymi kla
 
 ```bash
 python scripts/train_sklearn.py           # strojenie + wyniki na zbiorze walidacyjnym (~30 min, 8 rdzeni)
-python scripts/evaluate_sklearn_test.py   # tylko test day (D20)
+python scripts/refit_frozen_sklearn.py    # odtworzenie klasyfikatorów D20 na train
 ```
 
 Ziarno losowości 42 (`src/config.py`) ustalone w podziale CV, przeszukiwaniu hiperparametrów, PCA i modelach. Liczba losowań, foldów i domyślna liczba składowych PCA — `SKLEARN_*` w `src/config.py`.
@@ -105,5 +105,5 @@ Ziarno losowości 42 (`src/config.py`) ustalone w podziale CV, przeszukiwaniu hi
 ## Podpisy rysunków
 
 - **Rys. 3.1.** Macro F1 modeli klasycznych na zbiorze walidacyjnym. — `reports/figures/sklearn_f1_macro_val.png`
-- **Rys. 3.2.** Macierz pomyłek SVM RBF na zbiorze walidacyjnym; wartości — udział klasy prawdziwej (wiersz), w nawiasie liczba obrazów. — `reports/figures/sklearn_cm_svm_rbf_val.png` (po D20: `reports/figures/confusion_matrix_sklearn.png`, zbiór testowy)
+- **Rys. 3.2.** Macierz pomyłek SVM RBF na zbiorze walidacyjnym. Wiersz pokazuje udział klasy prawdziwej, a nawias zawiera liczbę obrazów. — `reports/figures/sklearn_cm_svm_rbf_val.png`. Macierz testowa jest w `reports/figures/confusion_matrix_sklearn.png`.
 - **Rys. 3.3–3.4** (opcjonalnie, załączniki). Macierze pomyłek regresji logistycznej i lasu losowego. — `reports/figures/sklearn_cm_logistic_regression_val.png`, `reports/figures/sklearn_cm_random_forest_val.png`

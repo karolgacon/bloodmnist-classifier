@@ -24,6 +24,8 @@ def load_records(results_dir: Path = RESULTS_DIR) -> list[dict]:
             continue
         if path.parent.name in SPLIT_LABELS and split != path.parent.name:
             raise ValueError(f"Niezgodny split w {path}.")
+        if split == "val" and record["model_name"] == "resnet18" and record["hyperparameters"].get("augment") is False:
+            record["model_name"] = "resnet18_no_aug"
         key = split, record["model_name"]
         if key in records and record != records[key]:
             raise ValueError(f"Sprzeczne rekordy modelu {key[1]} dla zbioru {split}.")

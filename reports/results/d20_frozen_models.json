@@ -1,0 +1,92 @@
+{
+  "seed": 42,
+  "base_commit": "33fb43f448575f007cdf1483b01c7ae7da22101e",
+  "cnn_freeze_commit": "a80b328",
+  "cnn_test_commit": "7f00532",
+  "sklearn_refit": "Official train only, O2 best_params, no search. Validation differences recorded before test.",
+  "sklearn_validation_check": {
+    "majority_baseline": {
+      "parameters_match": true,
+      "confusion_matrix_matches": true,
+      "changed_confusion_cells": 0,
+      "minimum_changed_predictions": 0,
+      "metric_deltas_vs_o2": {
+        "accuracy": 0.0,
+        "balanced_accuracy": 0.0,
+        "f1_macro": 0.0,
+        "auc_macro_ovr": 0.0
+      }
+    },
+    "logistic_regression": {
+      "parameters_match": true,
+      "confusion_matrix_matches": false,
+      "changed_confusion_cells": 2,
+      "minimum_changed_predictions": 1,
+      "metric_deltas_vs_o2": {
+        "accuracy": 0.00058411215,
+        "balanced_accuracy": 0.000375375375,
+        "f1_macro": 0.000486185337,
+        "auc_macro_ovr": 6.306893e-06
+      }
+    },
+    "svm_rbf": {
+      "parameters_match": true,
+      "confusion_matrix_matches": true,
+      "changed_confusion_cells": 0,
+      "minimum_changed_predictions": 0,
+      "metric_deltas_vs_o2": {
+        "accuracy": 0.0,
+        "balanced_accuracy": 0.0,
+        "f1_macro": 0.0,
+        "auc_macro_ovr": 2.2754e-07
+      }
+    },
+    "random_forest": {
+      "parameters_match": true,
+      "confusion_matrix_matches": true,
+      "changed_confusion_cells": 0,
+      "minimum_changed_predictions": 0,
+      "metric_deltas_vs_o2": {
+        "accuracy": 0.0,
+        "balanced_accuracy": 0.0,
+        "f1_macro": 0.0,
+        "auc_macro_ovr": 0.0
+      }
+    }
+  },
+  "configuration_files": [
+    "reports/results/sklearn_tuning.json",
+    "reports/results/cnn_frozen_config.json"
+  ],
+  "configuration_sha256": {
+    "reports/results/sklearn_tuning.json": "8714d9408b150827937a7715b562f4d9bd3fb913a292fd4c6a3dca49bc0bee1d",
+    "reports/results/cnn_frozen_config.json": "8a9f95a50e3771fc4e1ca614d750ce6ca7f51b0d92964103119bd1d09e6502f1"
+  },
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "versions": {
+    "medmnist": "3.0.2",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.7",
+    "seaborn": "0.13.2",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3",
+    "torch": "2.14.1",
+    "torchvision": "0.29.2",
+    "Pillow": "12.3.0",
+    "joblib": "1.5.2",
+    "shap": "0.49.1",
+    "streamlit": "1.68.0",
+    "tqdm": "4.67.1",
+    "pytest": "9.2.0"
+  },
+  "sha256": {
+    "models/sklearn_majority_baseline.joblib": "6152d7fde561c5ed3dfe77b75a83824d007ff5b1784b2622c57b841f94601551",
+    "models/sklearn_logistic_regression.joblib": "607793327b9b67bf97f5724a3377f70868a244db0d17158bd50f475ec51a214e",
+    "models/sklearn_svm_rbf.joblib": "31db785ef9f5da785f2a7a95ae5d5bccd1e7dc41999257c7d9924ffd094b14a6",
+    "models/sklearn_random_forest.joblib": "b04a4a212450c1cab3833acd8c3d012106cd9681f6583bfbabfb399c4f03132b",
+    "models/best_cnn.pt": "dd1f7b7589b3163d869746c7fdc4fad29240a5445dc42d99ac087e95974c22d4",
+    "models/best_sklearn.joblib": "31db785ef9f5da785f2a7a95ae5d5bccd1e7dc41999257c7d9924ffd094b14a6"
+  }
+}

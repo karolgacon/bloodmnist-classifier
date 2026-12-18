@@ -8,7 +8,7 @@
 | O3-04 Ablacja | Ta sama para: z augmentacją macro F1 0,962, bez 0,942. | Ukończone. Jako `models/best_cnn.pt` zapisano wariant z augmentacją, ponieważ na walidacji miał wyższe macro F1 (0,962 wobec 0,942). |
 | O3-05 Checkpoint | `models/best_cnn.pt` ładuje się przez `load_cnn`, 8 logitów, `predict_proba` sumuje się do 1. Konfiguracja w `reports/results/cnn_frozen_config.json`. Powtórna ocena val zgodna z rekordem. Plików D20 nie zapisano. | Ukończone. |
 | O3-06 Benchmark | Test: accuracy 0,9585, macro-AUC 0,9979, macro F1 0,954. Wobec benchmarku 0,958 i 0,998 różnica mieści się w zaokrągleniu do trzech miejsc. Hiperparametry zgodne z `cnn_frozen_config.json`. | Ukończone. Próg accuracy ≥ 0,93 jest spełniony. Komentarz galerii błędów zostaje przy O4-03. |
-| O3-07 Tekst CNN | `reports/text/03_modelowanie_cnn.md`: architektura, early stopping, seed, metryki val, ablacja i rysunek `reports/figures/cnn_learning_curves.png`. Bez metryk testu. | Ukończone. |
+| O3-07 Tekst CNN | `reports/text/03_modelowanie_cnn.md`: architektura, early stopping, seed, wyniki walidacji i testu, ablacja i rysunek `reports/figures/cnn_learning_curves.png`. | Ukończone. |
 
 ## Kolejność i walidacja
 
@@ -26,7 +26,7 @@ Implementacja idzie w kolejności O3-01 → O3-02 → O3-03 → O3-04 → O3-05 
 
 ## Zależności i granica roli
 
-Wejście O3 jest gotowe po stronie danych: O1-03 i O1-05 mają status `done` (`get_dataloaders`, `docs/data_contract.md`). Milestone D3 pozostaje `in_progress` do potwierdzenia O2 i O3; samo O3 nie ustawia mu statusu `done`. D17 zostaje kamieniem zespołowym: O3 oddaje zamrożony JSON CNN, a status milestone zmienia się po akceptacji O2 i O3. D20 jest `blocked` i prowadzi je O4.
+O1-03 i O1-05 mają status `done` (`get_dataloaders`, `docs/data_contract.md`). D3 pozostaje otwarty do osobnego potwierdzenia przez O2 i O3. Zespół ma zapisane zamrożone konfiguracje D17 i komplet technicznych wyników D20. Przebieg oraz pochodzenie artefaktów opisano w [dokumentacji D20](D20_TEST_DAY.md).
 
 Po O3-05 Karol bierze `build_resnet18` i `models/best_cnn.pt` do O4-01 (mapy Grad-CAM) oraz do gałęzi CNN w aplikacji. Galerie błędów, leaderboard testowy i skład raportu końcowego zostają przy O4.
 

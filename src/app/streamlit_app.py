@@ -21,7 +21,7 @@ from src.explain.gradcam import gradcam, overlay_gradcam
 from src.explain.inference import CNN_WEIGHTS, cnn_probabilities, load_cnn, prepare_image, sklearn_probabilities
 from src.models.train_sklearn import BEST_MODEL_PATH, MODEL_LABELS_PL, load_best_sklearn
 
-MODEL_NAMES_PL = {**MODEL_LABELS_PL, "resnet18": "ResNet-18"}
+MODEL_NAMES_PL = {**MODEL_LABELS_PL, "resnet18": "ResNet-18", "resnet18_no_aug": "ResNet-18 bez augmentacji"}
 METRIC_NAMES_PL = {
     "accuracy": "Accuracy",
     "balanced_accuracy": "Balanced accuracy",
@@ -48,7 +48,7 @@ def choose_image(records: list[dict]):
     }
     sources = {"Galeria walidacyjna": "val"}
     if completed_test:
-        sources["Galeria testowa (D20)"] = "test"
+        sources["Galeria testowa"] = "test"
     choice = st.radio("Źródło obrazu", [*sources, "Własny obraz"], horizontal=True)
     if choice == "Własny obraz":
         upload = st.file_uploader("Wybierz obraz komórki", type=["png", "jpg", "jpeg", "webp"])
@@ -80,11 +80,22 @@ def show_top_three(probabilities):
         st.progress(score, text=f"{CLASS_NAMES_PL[label]}  {score:.1%}")
 
 
+def sklearn_model_label(model):
+    estimator = getattr(model, "named_steps", {}).get("model", model)
+    model_ids = {"LogisticRegression": "logistic_regression", "RandomForestClassifier": "random_forest"}
+    estimator_name = type(estimator).__name__
+    model_id = model_ids.get(estimator_name)
+    if estimator_name == "SVC" and estimator.kernel == "rbf":
+        model_id = "svm_rbf"
+    label = MODEL_LABELS_PL.get(model_id)
+    return f"{label} (model klasyczny)" if label else "Model klasyczny"
+
+
 def show_metrics(records):
     if not records:
         st.info("Wyniki pojawią się po zapisaniu metryk modeli w reports/results/.")
         return
-    splits = [split for split in SPLIT_LABELS if ranked_records(records, split)]
+    splits = [split for split in ("test", "val") if ranked_records(records, split)]
     split = st.selectbox("Zbiór", splits, format_func=SPLIT_LABELS.get)
     ranked = ranked_records(records, split)
     rows = [
@@ -124,6 +135,43 @@ def show_metrics(records):
             st.dataframe(pd.DataFrame.from_dict(per_class, orient="index").round(4))
 
 
+def show_gradcam(image):
+    st.subheader("Grad-CAM dla ResNet-18")
+    st.write("Ciepłe kolory na mapie wskazują obszary obrazu, które wspierają wynik ResNet-18 dla wybranego typu komórki.")
+    if not CNN_WEIGHTS.is_file():
+        st.info("Grad-CAM będzie dostępny po dodaniu models/best_cnn.pt.")
+        return
+    if image is None:
+        st.info("Wybierz obraz w zakładce Predykcja.")
+        return
+
+    requested = st.selectbox(
+        "Typ komórki do wyjaśnienia", [None, *CLASS_NAMES_PL],
+        format_func=lambda value: CLASS_NAMES_PL.get(value, "Typ wskazany przez ResNet-18"),
+    )
+    generate = st.button("Pokaż mapę Grad-CAM")
+    try:
+        version = CNN_WEIGHTS.stat().st_mtime_ns
+        selection = (image.tobytes(), requested, version)
+        if generate:
+            model, lock = cached_model(CNN_WEIGHTS, version)
+            with lock:
+                heatmap, target = gradcam(model, get_val_test_transform()(image), requested)
+            overlay = overlay_gradcam(image, heatmap)
+            st.session_state["gradcam_result"] = (selection, overlay, target)
+
+        result = st.session_state.get("gradcam_result")
+        if result is not None and result[0] == selection:
+            _, overlay, target = result
+            st.image(
+                [panel.resize((224, 224), Image.Resampling.NEAREST) for panel in (image, overlay)],
+                caption=["Obraz wejściowy", f"Grad-CAM — {CLASS_NAMES_PL[target]}"],
+                width=224,
+            )
+    except (OSError, ValueError, RuntimeError, TypeError, KeyError, AttributeError, UnpicklingError) as error:
+        st.error(f"Grad-CAM jest niedostępny. {error}")
+
+
 def main():
     st.set_page_config(page_title="BloodMNIST Classifier", layout="wide")
     st.title("BloodMNIST Classifier")
@@ -147,20 +195,23 @@ def main():
                 caption = CLASS_NAMES_PL[label] if label is not None else "Wejście modelu"
                 st.image(image.resize((224, 224), Image.Resampling.NEAREST), caption=caption, width=224)
         with results_column:
-            st.subheader("Trzy najbardziej prawdopodobne klasy")
+            st.subheader("Przewidywane typy komórek")
+            st.caption("Procenty dotyczą wybranego obrazu. Każdy model pokazuje trzy najwyższe wyniki spośród ośmiu typów.")
             for name, path, predictor in (
-                ("ResNet-18", CNN_WEIGHTS, cnn_probabilities),
-                ("Najlepszy model klasyczny", BEST_MODEL_PATH, sklearn_probabilities),
+                ("ResNet-18 (sieć neuronowa)", CNN_WEIGHTS, cnn_probabilities),
+                ("Model klasyczny", BEST_MODEL_PATH, sklearn_probabilities),
             ):
                 if not path.is_file():
                     st.info(f"{name} będzie dostępny po dodaniu {path.name} do katalogu models/.")
                     continue
                 if image is not None:
-                    st.markdown(f"**{name}**")
                     try:
                         model, lock = cached_model(path, path.stat().st_mtime_ns)
                         with lock:
                             scores = predictor(model, np.asarray(image)[None])[0]
+                        if path == BEST_MODEL_PATH:
+                            name = sklearn_model_label(model)
+                        st.markdown(f"**{name}**")
                         show_top_three(scores)
                     except (OSError, ValueError, RuntimeError, TypeError, KeyError, AttributeError, UnpicklingError) as error:
                         st.error(f"Predykcja modelu jest niedostępna. {error}")
@@ -172,27 +223,7 @@ def main():
             show_metrics(records)
 
     with tab_xai:
-        st.subheader("Grad-CAM dla ResNet-18")
-        st.write("Mapa wskazuje obszary obrazu, które wspierają wynik wybranej klasy CNN.")
-        if not CNN_WEIGHTS.is_file():
-            st.info("Grad-CAM będzie dostępny po dodaniu models/best_cnn.pt.")
-        elif image is None:
-            st.info("Wybierz obraz w zakładce Predykcja.")
-        else:
-            requested = st.selectbox(
-                "Klasa do wyjaśnienia", [None, *CLASS_NAMES_PL],
-                format_func=lambda value: CLASS_NAMES_PL.get(value, "Najwyższy wynik modelu"),
-            )
-            if st.button("Pokaż mapę Grad-CAM"):
-                try:
-                    model, lock = cached_model(CNN_WEIGHTS, CNN_WEIGHTS.stat().st_mtime_ns)
-                    with lock:
-                        heatmap, target = gradcam(model, get_val_test_transform()(image), requested)
-                    overlay = overlay_gradcam(image, heatmap)
-                    st.image(overlay.resize((224, 224), Image.Resampling.NEAREST), width=224,
-                             caption=f"Grad-CAM — {CLASS_NAMES_PL[target]}")
-                except (OSError, ValueError, RuntimeError, TypeError, KeyError, AttributeError, UnpicklingError) as error:
-                    st.error(f"Grad-CAM jest niedostępny. {error}")
+        show_gradcam(image)
 
     with tab_about:
         st.write("BloodMNIST zawiera 17 092 obrazy RGB. Oficjalny podział ma 11 959 próbek treningowych, "

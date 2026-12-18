@@ -8,10 +8,10 @@ Klasyfikacja **8 typów krwinek obwodowych** na zbiorze [BloodMNIST](https://med
 
 | Rola | Osoba | Zakres |
 |------|--------|--------|
-| O1 — Data Lead | **Mateusz** | EDA, pipeline danych, `data_contract` |
-| O2 — Classical ML | **Julia** | LR, SVM, RF, tuning CV |
-| O3 — Deep Learning | **Marcin** | ResNet-18, trening, benchmark |
-| O4 — XAI & integracja | **Karol** | Grad-CAM, SHAP, Streamlit, raport |
+| O1 — Data Lead | **Mateusz Fudala** | EDA, pipeline danych, `data_contract` |
+| O2 — Classical ML | **Julia Golonka** | LR, SVM, RF, tuning CV |
+| O3 — Deep Learning | **Marcin Fortuna** | ResNet-18, trening, benchmark |
+| O4 — XAI & integracja | **Karol Gacoń** | Grad-CAM, SHAP, Streamlit, raport |
 
 **Repo:** https://github.com/karolgacon/bloodmnist-classifier
 
@@ -35,37 +35,37 @@ pip install -r requirements.txt
 ```
 
 Uruchamiaj skrypty i testy z **katalogu głównego** repozytorium (import pakietu `src`).
+Wersje bibliotek użyte podczas D20 zapisano w [requirements-d20.txt](requirements-d20.txt).
 
 ```bash
 python -m pytest tests/
 ```
 
-## Roadmap
+## Wyniki
 
 Szczegóły i statusy zadań: **`python scripts/progress_summary.py`** lub [docs/PROGRESS.yaml](docs/PROGRESS.yaml).
 
-- [x] Szkielet repozytorium (Faza 1 — większość zadań P1-*)
-- [x] Przypisanie ról O1–O4 (P1-07)
-- [ ] Push / sync GitHub (P1-08) — po każdej większej zmianie
-- [ ] Faza 2: zadania O1-* … O4-* według PROGRESS.yaml
-- [ ] Test day (D20)
+Na oficjalnym teście (3 421 obrazów) ResNet-18 osiągnął macro F1 **0,9543** i accuracy **0,9585**. Najlepszy model klasyczny, SVM RBF, uzyskał macro F1 **0,8482**. [Ranking wszystkich modeli](reports/results/leaderboard.csv)
+
+[Raport DOCX](reports/raport_koncowy_umwdm.docx) · [Raport PDF](reports/raport_koncowy_umwdm.pdf) · [Prezentacja](reports/prezentacja_umwdm.pptx)
 
 ## Uruchomienie
 
 ```bash
-python scripts/run_eda.py
 python -m streamlit run src/app/streamlit_app.py
 ```
 
-Aplikacja wyświetla zapisane metryki, galerię walidacyjną BloodMNIST i przyjmuje własne obrazy. Do predykcji klasycznej potrzebuje `models/best_sklearn.joblib` z O2. Można go odtworzyć poleceniem `python scripts/train_sklearn.py`. Predykcja CNN i Grad-CAM korzystają z `models/best_cnn.pt` i architektury O3. Wyniki na walidacji można odtworzyć poleceniami:
+Aplikacja wyświetla metryki walidacji i testu oraz pozwala wybrać obraz z galerii lub przesłać własny plik. ResNet-18 i Grad-CAM korzystają z `models/best_cnn.pt` w repozytorium. Aby włączyć również predykcję SVM, odtwórz potok na zbiorze treningowym poleceniem `python scripts/refit_frozen_sklearn.py`.
+
+Ranking i galerie testowe można ponownie wygenerować z zapisanych rekordów i etykiet:
 
 ```bash
-python -m src.explain.shap_sklearn
-python scripts/error_analysis.py --split val --model sklearn
-python scripts/make_results_table.py --split val
+python scripts/make_results_table.py --split test
+python scripts/error_analysis.py --split test --model sklearn
+python scripts/error_analysis.py --split test --model cnn
 ```
 
-Galeria testowa pojawia się po zapisaniu metryk finalnych CNN i wszystkich modeli klasycznych. Procedura końcowej ewaluacji jest w [checkliście D20](docs/D20_TEST_DAY.md), a stan integracji i zależności w [statusie O4](docs/O4_STATUS.md).
+Przebieg ewaluacji i pochodzenie artefaktów opisano w [dokumentacji D20](docs/D20_TEST_DAY.md) i [statusie O4](docs/O4_STATUS.md).
 
 ## Cytowania
 

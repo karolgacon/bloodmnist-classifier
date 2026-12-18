@@ -110,6 +110,17 @@ def main() -> None:
     if predicted.shape != labels.shape or predicted.dtype.kind not in "iu" or not np.isin(predicted, range(NUM_CLASSES)).all():
         parser.error("Zapisane predykcje muszą zawierać po jednej etykiecie 0–7 dla każdego obrazu w splicie.")
 
+    if args.split == "test":
+        from sklearn.metrics import confusion_matrix
+
+        record_path = RESULTS_DIR / f"{name}.json"
+        if not record_path.is_file():
+            parser.error(f"Brak rekordu metryk D20: {record_path}.")
+        record = json.loads(record_path.read_text(encoding="utf-8"))
+        actual = confusion_matrix(labels, predicted, labels=range(NUM_CLASSES))
+        if record["split"] != "test" or not np.array_equal(actual, record["confusion_matrix"]):
+            parser.error("Predykcje są niezgodne z zachowanym wynikiem D20.")
+
     output = args.output_dir / args.split / name
     output.mkdir(parents=True, exist_ok=True)
     split_label = "walidacja" if args.split == "val" else "test D20"

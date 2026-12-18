@@ -1,13 +1,13 @@
 # Podział ról — BloodMNIST Classifier
 
-**Zespół:** Mateusz (O1), Julia (O2), Marcin (O3), Karol (O4).
+**Zespół:** Mateusz Fudala (O1), Julia Golonka (O2), Marcin Fortuna (O3), Karol Gacoń (O4).
 
 | ID | Rola | Osoba | Główne pliki |
 |----|------|--------|--------------|
-| O1 | Data Lead | **Mateusz** | `src/data/*`, `scripts/run_eda.py`, `reports/figures/` |
-| O2 | Classical ML | **Julia** | `src/features/tabular.py`, `src/models/train_sklearn.py`, `src/evaluation/*` |
-| O3 | Deep Learning | **Marcin** | `src/models/resnet.py`, `src/models/train_cnn.py`, `scripts/train_cnn.py` |
-| O4 | XAI & integracja | **Karol** | `src/explain/*`, `src/app/streamlit_app.py`, `scripts/error_analysis.py`, `scripts/make_results_table.py` |
+| O1 | Data Lead | **Mateusz Fudala** | `src/data/*`, `scripts/run_eda.py`, `reports/figures/` |
+| O2 | Classical ML | **Julia Golonka** | `src/features/tabular.py`, `src/models/train_sklearn.py`, `src/evaluation/*` |
+| O3 | Deep Learning | **Marcin Fortuna** | `src/models/resnet.py`, `src/models/train_cnn.py`, `scripts/train_cnn.py` |
+| O4 | XAI & integracja | **Karol Gacoń** | `src/explain/*`, `src/app/streamlit_app.py`, `scripts/error_analysis.py`, `scripts/make_results_table.py` |
 
 **Twoje zadania:** filtruj w [PROGRESS.yaml](PROGRESS.yaml) po `owner: O1` (lub O2/O3/O4).
 
