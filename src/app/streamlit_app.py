@@ -124,6 +124,40 @@ def show_metrics(records):
             st.dataframe(pd.DataFrame.from_dict(per_class, orient="index").round(4))
 
 
+def show_gradcam(image):
+    st.subheader("Grad-CAM dla ResNet-18")
+    st.write("Mapa wskazuje obszary obrazu, które wspierają wynik wybranej klasy CNN.")
+    if not CNN_WEIGHTS.is_file():
+        st.info("Grad-CAM będzie dostępny po dodaniu models/best_cnn.pt.")
+        return
+    if image is None:
+        st.info("Wybierz obraz w zakładce Predykcja.")
+        return
+
+    requested = st.selectbox(
+        "Klasa do wyjaśnienia", [None, *CLASS_NAMES_PL],
+        format_func=lambda value: CLASS_NAMES_PL.get(value, "Najwyższy wynik modelu"),
+    )
+    generate = st.button("Pokaż mapę Grad-CAM")
+    try:
+        version = CNN_WEIGHTS.stat().st_mtime_ns
+        selection = (image.tobytes(), requested, version)
+        if generate:
+            model, lock = cached_model(CNN_WEIGHTS, version)
+            with lock:
+                heatmap, target = gradcam(model, get_val_test_transform()(image), requested)
+            overlay = overlay_gradcam(image, heatmap)
+            st.session_state["gradcam_result"] = (selection, overlay, target)
+
+        result = st.session_state.get("gradcam_result")
+        if result is not None and result[0] == selection:
+            _, overlay, target = result
+            st.image(overlay.resize((224, 224), Image.Resampling.NEAREST), width=224,
+                     caption=f"Grad-CAM — {CLASS_NAMES_PL[target]}")
+    except (OSError, ValueError, RuntimeError, TypeError, KeyError, AttributeError, UnpicklingError) as error:
+        st.error(f"Grad-CAM jest niedostępny. {error}")
+
+
 def main():
     st.set_page_config(page_title="BloodMNIST Classifier", layout="wide")
     st.title("BloodMNIST Classifier")
@@ -172,27 +206,7 @@ def main():
             show_metrics(records)
 
     with tab_xai:
-        st.subheader("Grad-CAM dla ResNet-18")
-        st.write("Mapa wskazuje obszary obrazu, które wspierają wynik wybranej klasy CNN.")
-        if not CNN_WEIGHTS.is_file():
-            st.info("Grad-CAM będzie dostępny po dodaniu models/best_cnn.pt.")
-        elif image is None:
-            st.info("Wybierz obraz w zakładce Predykcja.")
-        else:
-            requested = st.selectbox(
-                "Klasa do wyjaśnienia", [None, *CLASS_NAMES_PL],
-                format_func=lambda value: CLASS_NAMES_PL.get(value, "Najwyższy wynik modelu"),
-            )
-            if st.button("Pokaż mapę Grad-CAM"):
-                try:
-                    model, lock = cached_model(CNN_WEIGHTS, CNN_WEIGHTS.stat().st_mtime_ns)
-                    with lock:
-                        heatmap, target = gradcam(model, get_val_test_transform()(image), requested)
-                    overlay = overlay_gradcam(image, heatmap)
-                    st.image(overlay.resize((224, 224), Image.Resampling.NEAREST), width=224,
-                             caption=f"Grad-CAM — {CLASS_NAMES_PL[target]}")
-                except (OSError, ValueError, RuntimeError, TypeError, KeyError, AttributeError, UnpicklingError) as error:
-                    st.error(f"Grad-CAM jest niedostępny. {error}")
+        show_gradcam(image)
 
     with tab_about:
         st.write("BloodMNIST zawiera 17 092 obrazy RGB. Oficjalny podział ma 11 959 próbek treningowych, "

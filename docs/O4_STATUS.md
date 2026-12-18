@@ -5,7 +5,7 @@
 | O4-01 Grad-CAM | Mapy zweryfikowane na zamrożonym `models/best_cnn.pt`. Opublikowano galerie dziewięciu pomyłek i trzech trafień z oficjalnego testu. |
 | O4-02 SHAP | Kernel SHAP dla SVM RBF na 150 składowych PCA. Osiem obrazów tła z train, objaśnienia dla 16 obrazów val. |
 | O4-03 Analiza błędów | Macierze z procentami, najczęstsze pary i galerie CNN i SVM na oficjalnym teście. Raport opisuje każdą mapę Grad-CAM z galerii. |
-| O4-04 Streamlit | Sprawdzono cztery zakładki, oba zamrożone modele, wybór obrazu z walidacji i testu oraz generowanie Grad-CAM. |
+| O4-04 Streamlit | W Chrome sprawdzono cztery zakładki, oba zamrożone modele, obie galerie oraz obsługę poprawnego i uszkodzonego pliku. Mapa Grad-CAM pozostaje widoczna po zmianie metryk dla tej samej próbki i klasy. |
 | O4-05 Leaderboard | Ranking wszystkich pięciu modeli według macro F1 i wykres na wspólnym zbiorze testowym. |
 | O4-06 Test day | Zachowano opublikowany wynik O3 i wykonano końcową ewaluację czterech modeli O2. Szczegóły w [dokumentacji D20](D20_TEST_DAY.md). |
 | O4-07 Raport | Złożono końcowy DOCX na szablonie z materiałów zajęć, PDF i prezentację. |

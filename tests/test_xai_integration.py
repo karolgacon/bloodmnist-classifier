@@ -69,3 +69,56 @@ def test_leaderboard_distinguishes_cnn_ablation_on_validation(tmp_path):
         record = build_metrics_record("resnet18", "val", {"augment": augment}, compute_metrics(labels, predicted))
         (val_dir / name).write_text(json.dumps(record), encoding="utf-8")
     assert [r["model_name"] for r in ranked_records(load_records(tmp_path), "val")] == ["resnet18", "resnet18_no_aug"]
+
+
+def test_streamlit_gradcam_survives_metrics_selection(tmp_path, monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    from src.config import NUM_CLASSES, PROJECT_ROOT
+    from src.data import load
+    from src.evaluation import leaderboard
+    from src.explain import gradcam as gradcam_module, inference
+    from src.models import train_sklearn
+
+    labels = np.arange(NUM_CLASSES)
+    images = np.broadcast_to(labels[:, None, None, None], (NUM_CLASSES, 28, 28, 3)).astype(np.uint8)
+    evaluation = compute_metrics(labels, labels)
+    records = [build_metrics_record("resnet18", split, {}, evaluation) for split in ("val", "test")]
+    weights = tmp_path / "cnn.pt"
+    weights.touch()
+    monkeypatch.setattr(leaderboard, "load_records", lambda: records)
+    monkeypatch.setattr(load, "load_numpy_split", lambda _split: (images, labels))
+    monkeypatch.setattr(inference, "CNN_WEIGHTS", weights)
+    monkeypatch.setattr(inference, "load_cnn", lambda _path: object())
+    monkeypatch.setattr(inference, "cnn_probabilities", lambda _model, images: np.eye(NUM_CLASSES)[:len(images)])
+    monkeypatch.setattr(train_sklearn, "BEST_MODEL_PATH", tmp_path / "missing.joblib")
+
+    calls = []
+
+    def fake_gradcam(_model, _image, class_id):
+        calls.append(class_id)
+        return np.ones((28, 28)), class_id if class_id is not None else 0
+
+    monkeypatch.setattr(gradcam_module, "gradcam", fake_gradcam)
+    app = AppTest.from_file(str(PROJECT_ROOT / "src/app/streamlit_app.py")).run()
+
+    def widget(label):
+        return next(widget for widget in app.selectbox if widget.label == label)
+
+    def has_map():
+        assert not app.exception
+        return any("Grad-CAM —" in str(item.proto) for item in app if item.type in {"image", "imgs"})
+
+    app.button[0].click().run()
+    assert has_map()
+    widget("Zbiór").set_value("val").run()
+    assert has_map()
+    assert calls == [None]
+
+    widget("Klasa do wyjaśnienia").set_value(1).run()
+    assert not has_map()
+    app.button[0].click().run()
+    assert has_map()
+    widget("Prawdziwa klasa").set_value(2).run()
+    assert not has_map()
+    assert calls == [None, 1]
